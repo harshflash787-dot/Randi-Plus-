@@ -1,0 +1,129 @@
+:root {
+  --color-brand-50: #eef4fe;
+  --color-brand-100: #dbe8fd;
+  --color-brand-300: #7cc4fd;
+  --color-brand-400: #4ab0fc;
+  --color-brand-500: #01a1fd;
+  --color-brand-600: #1a6cf0;
+  --color-brand-700: #0a47e8;
+  --color-navy-900: #0c1a3d;
+  --color-navy-950: #081330;
+  --color-ink: #0b1b3f;
+  --color-ink-muted: #4a5878;
+  --color-ink-dim: rgba(11, 27, 63, 0.3);
+  --color-canvas: #f5f8fd;
+  --color-surface: #ffffff;
+  --color-line: rgba(11, 27, 63, 0.08);
+  --color-line-strong: rgba(11, 27, 63, 0.16);
+  --color-bento: rgba(11, 27, 63, 0.043);
+  --color-glass: rgba(8, 19, 48, 0.8);
+
+  --color-flag-saffron: #ff9933;
+  --color-flag-white: #ffffff;
+  --color-flag-green: #138808;
+  --color-flag-chakra: #000080;
+
+  --color-success-50: #e6f6ed;
+  --color-success-600: #12864a;
+  --color-warning-50: #fdf2df;
+  --color-warning-600: #a86400;
+  --color-danger-50: #fdecec;
+  --color-danger-500: #e5484d;
+
+  --color-ios-grouped: #f2f2f7;
+  --color-ios-blue: #007aff;
+  --color-ios-green: #34c759;
+
+  --color-receipt-paper: #fefefc;
+  --color-receipt-print: rgba(28, 31, 38, 0.88);
+  --color-receipt-print-faded: rgba(28, 31, 38, 0.5);
+  --receipt-tuck: 1.5rem;
+  --receipt-exposed: 15.125rem;
+  --receipt-tear-depth: 0.375rem;
+
+  --texture-receipt-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0 0.12 0 0 0 0.035 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  --gradient-receipt-barcode: repeating-linear-gradient(
+    90deg,
+    var(--color-receipt-print) 0 2px,
+    transparent 2px 3px,
+    var(--color-receipt-print) 3px 4px,
+    transparent 4px 6px,
+    var(--color-receipt-print) 6px 9px,
+    transparent 9px 10px,
+    var(--color-receipt-print) 10px 11px,
+    transparent 11px 13px,
+    var(--color-receipt-print) 13px 14px,
+    transparent 14px 17px
+  );
+  --gradient-receipt-crease: linear-gradient(to top, rgba(11, 27, 63, 0.16), rgba(11, 27, 63, 0) 55%);
+  --mask-tear-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 8' preserveAspectRatio='none'%3E%3Cpath d='M0 8H48V4L45 7 41 3 38 6 34 2 31 7 27 3 24 5 20 1 16 7 14 3 10 6 7 2 3 7 0 4Z'/%3E%3C/svg%3E");
+
+  --gradient-hero: linear-gradient(
+    180deg,
+    #071640 0%,
+    #0c2d8a 22%,
+    #1f63e6 44%,
+    #79b6fb 66%,
+    #d6e9ff 84%,
+    var(--color-canvas) 100%
+  );
+  --gradient-page-hero: linear-gradient(
+    180deg,
+    #071640 0%,
+    #0c2d8a 30%,
+    #1f63e6 75%,
+    #79b6fb 90%,
+    var(--color-canvas) 100%
+  );
+  --gradient-footer-glow: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(214, 233, 255, 0.5) 45%,
+    rgba(121, 182, 251, 0.28) 80%,
+    rgba(31, 99, 230, 0.18) 100%
+  );
+  --gradient-liquid-glass: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%);
+  --gradient-video-scrim: linear-gradient(to top, rgba(4, 12, 36, 0.72), rgba(4, 12, 36, 0) 55%);
+  --mask-marquee: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
+
+  --gradient-id-card: radial-gradient(120% 90% at 0% 0%, rgba(255, 255, 255, 0.16), transparent 55%),
+    linear-gradient(135deg, var(--color-brand-700) 0%, var(--color-navy-900) 55%, var(--color-navy-950) 100%);
+  --gradient-id-card-mango: radial-gradient(120% 90% at 0% 0%, rgba(255, 255, 255, 0.18), transparent 55%),
+    linear-gradient(135deg, #f7a531 0%, #e4572e 55%, #a3291c 100%);
+  --gradient-id-card-leaf: radial-gradient(120% 90% at 0% 0%, rgba(255, 255, 255, 0.16), transparent 55%),
+    linear-gradient(135deg, #2fa36b 0%, #146c43 55%, #0b3a26 100%);
+  --gradient-id-card-onyx: radial-gradient(120% 90% at 0% 0%, rgba(255, 255, 255, 0.14), transparent 55%),
+    linear-gradient(135deg, #43464f 0%, #1a1b20 55%, #0b0c0e 100%);
+  --gradient-card-chip: linear-gradient(135deg, #f4e0a6 0%, #d6b062 45%, #b28531 100%);
+
+  --shadow-card: 0 8px 24px 0 rgba(4, 12, 36, 0.04);
+  --shadow-glass: inset 0 1px 0 0 rgba(255, 255, 255, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.05),
+    0 8px 20px -12px rgba(4, 12, 36, 0.3);
+
+  --font-sans: 'Geist', 'Noto Sans Devanagari', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+
+  --radius-tile: 12px;
+  --radius-item: 14px;
+  --radius-panel: 20px;
+  --radius-card: 24px;
+  --radius-video: 30px;
+  --radius-pill: 9999px;
+
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-symmetric: cubic-bezier(0.42, 0, 0.58, 1);
+  --ease-raise: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --duration-enter: 0.8s;
+  --duration-print: 1.4s;
+  --duration-retract: 0.9s;
+  --duration-voice-bar: 0.7s;
+  --duration-listen-ring: 2.4s;
+  --duration-screen-word: 0.7s;
+  --duration-marquee: 36s;
+  --rise-distance: 16px;
+  --scale-press: 0.97;
+  --scale-raise-press: 0.985;
+  --scale-video-play: 1.06;
+}
