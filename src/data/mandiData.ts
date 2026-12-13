@@ -1,3 +1,16 @@
+export interface VoiceTalkTurn {
+  who: 'trader' | 'customer' | 'machine';
+  text: string;
+  shows?: 'credit' | 'cash';
+}
+
+export interface VoiceBillItem {
+  receiptLabel: string;
+  receiptAmount: string;
+  screenItem?: string;
+  screenDetail?: string;
+}
+
 export interface VoiceBillPreset {
   id: string;
   chipLabel: string;
@@ -5,18 +18,19 @@ export interface VoiceBillPreset {
   shopName: string;
   mandiName: string;
   customerName: string;
+  receiptTo?: string;
   billNumber: string;
   timestamp: string;
+  face: string;
   spokenHindi: string;
-  itemName: string;
-  itemDetail: string;
-  subtotalInr: string;
-  mandiFeePct: string;
-  mandiFeeInr: string;
-  totalInr: string;
-  creditDueBefore: string;
-  cashReceivedNote: string;
-  paymentMode: string;
+  talk: VoiceTalkTurn[];
+  items: VoiceBillItem[];
+  totalAmount: string;
+  settled: string;
+  credit?: {
+    due: number;
+    cash: number;
+  };
 }
 
 export const VOICE_BILL_PRESETS: VoiceBillPreset[] = [
@@ -26,59 +40,98 @@ export const VOICE_BILL_PRESETS: VoiceBillPreset[] = [
     langLabel: 'हिन्दी',
     shopName: 'Gupta Traders',
     mandiName: 'Vashi APMC, Navi Mumbai',
-    customerName: 'Raju Bhai',
+    customerName: 'राजू भाई',
+    receiptTo: 'Raju Bhai',
     billNumber: '#3301',
     timestamp: '12 Nov 11:05',
+    face: 'media/people/ramesh.svg',
     spokenHindi: 'राजू भाई, 10 क्विंटल गेहूँ एक नंबर दाना, 2,600 रुपये क्विंटल, बिल बना दे',
-    itemName: 'Wheat dana, No. 1',
-    itemDetail: '10 qtl × ₹2,600',
-    subtotalInr: '₹26,000',
-    mandiFeePct: '2%',
-    mandiFeeInr: '₹520',
-    totalInr: '₹26,520',
-    creditDueBefore: '₹1,50,000',
-    cashReceivedNote: '−₹25,000',
-    paymentMode: 'On credit',
+    talk: [
+      { who: 'trader', text: 'राजू भाई का उधार कितना है?', shows: 'credit' },
+      { who: 'machine', text: 'राजू भाई का ₹1,50,000 बाकी है' },
+      { who: 'customer', text: 'अच्छा ठीक है, तो 25 हज़ार ये जमा कर लो' },
+      { who: 'trader', text: 'ठीक है, 25 हज़ार कैश कर दे', shows: 'cash' },
+      { who: 'machine', text: '₹25,000 जमा हो गया, अब ₹1,25,000 बाकी है' },
+      { who: 'customer', text: 'और भैया, 10 क्विंटल गेहूँ भी दे दो, एक नंबर दाना' },
+    ],
+    items: [
+      {
+        receiptLabel: 'Wheat Dana 10qtl',
+        receiptAmount: '26,000',
+        screenItem: 'Wheat dana, No. 1',
+        screenDetail: '10 qtl × ₹2,600',
+      },
+      {
+        receiptLabel: 'Mandi fee',
+        receiptAmount: '520',
+        screenDetail: '2%',
+      },
+    ],
+    totalAmount: '26,520',
+    settled: 'On credit',
+    credit: { due: 150000, cash: 25000 },
   },
   {
     id: 'grapes',
     chipLabel: 'अंगूर',
-    langLabel: 'मराठी / हिन्दी',
-    shopName: 'Deshmukh Fruits',
-    mandiName: 'Lasalgaon APMC, Nashik',
-    customerName: 'Suresh Seth',
+    langLabel: 'हिन्दी',
+    shopName: 'Yadav Fruits',
+    mandiName: 'Lasalgaon, Nashik',
+    customerName: 'ग्राहक',
     billNumber: '#3302',
-    timestamp: '12 Nov 11:18',
-    spokenHindi: 'सुरेश सेठ, 40 पेटी थॉमसन अंगूर, 650 रुपये पेटी, उधार लिख दे',
-    itemName: 'Thompson Grapes',
-    itemDetail: '40 crate × ₹650',
-    subtotalInr: '₹26,000',
-    mandiFeePct: '2%',
-    mandiFeeInr: '₹520',
-    totalInr: '₹26,520',
-    creditDueBefore: '₹84,000',
-    cashReceivedNote: '−₹12,000',
-    paymentMode: 'On credit',
+    timestamp: '12 Nov 11:08',
+    face: 'media/people/bansal.svg',
+    spokenHindi: '12 क्रेट अंगूर 550 रुपये, 8 क्रेट अनार 650 रुपये, लोडिंग 400 रुपये, पेमेंट UPI से',
+    talk: [{ who: 'customer', text: '12 क्रेट अंगूर और 8 क्रेट अनार चाहिए, लोडिंग भी करवा देना' }],
+    items: [
+      {
+        receiptLabel: 'Grapes 12cr',
+        receiptAmount: '6,600',
+        screenItem: 'Grapes',
+        screenDetail: '12 crates × ₹550',
+      },
+      {
+        receiptLabel: 'Pomegranate 8cr',
+        receiptAmount: '5,200',
+        screenItem: 'Pomegranate',
+        screenDetail: '8 crates × ₹650',
+      },
+      { receiptLabel: 'Loading', receiptAmount: '400' },
+      { receiptLabel: 'Mandi fee', receiptAmount: '236', screenDetail: '2%' },
+    ],
+    totalAmount: '12,436',
+    settled: 'Paid by UPI',
   },
   {
     id: 'mango',
     chipLabel: 'आम',
     langLabel: 'हिन्दी',
-    shopName: 'Patel Agro',
+    shopName: 'Ansari Fruits',
     mandiName: 'Azadpur Mandi, Delhi',
-    customerName: 'Vikram Mandi',
+    customerName: 'ग्राहक',
     billNumber: '#3303',
-    timestamp: '12 Nov 11:32',
-    spokenHindi: 'विक्रम भाई, 25 कैरेट केसर आम, 1,100 रुपये कैरेट, पक्का बिल निकाल दे',
-    itemName: 'Kesar Mango, Grade A',
-    itemDetail: '25 crate × ₹1,100',
-    subtotalInr: '₹27,500',
-    mandiFeePct: '2%',
-    mandiFeeInr: '₹550',
-    totalInr: '₹28,050',
-    creditDueBefore: '₹2,10,000',
-    cashReceivedNote: '−₹40,000',
-    paymentMode: 'On credit',
+    timestamp: '12 Nov 11:12',
+    face: 'media/people/khan.svg',
+    spokenHindi: '10 पेटी आम 1,200 रुपये, 20 दर्जन केला 60 रुपये, हमाली 200, 15 दिन उधार',
+    talk: [{ who: 'customer', text: '10 पेटी आम और 20 दर्जन केला दे दो, पैसे 15 दिन में दूँगा' }],
+    items: [
+      {
+        receiptLabel: 'Mango 10cr',
+        receiptAmount: '12,000',
+        screenItem: 'Mango',
+        screenDetail: '10 crates × ₹1,200',
+      },
+      {
+        receiptLabel: 'Banana 20dz',
+        receiptAmount: '1,200',
+        screenItem: 'Banana',
+        screenDetail: '20 dozen × ₹60',
+      },
+      { receiptLabel: 'Hamali', receiptAmount: '200' },
+      { receiptLabel: 'Mandi fee', receiptAmount: '264', screenDetail: '2%' },
+    ],
+    totalAmount: '13,664',
+    settled: 'On credit for 15 days',
   },
 ];
 

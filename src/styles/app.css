@@ -388,102 +388,230 @@ button {
   transform: translate(-50%, -50%) scale(var(--scale-video-play)) !important;
 }
 
-/* Thermal Ticket Slot & Receipt Stub */
-.receipt-slot-stage {
+/* Voice Billing Stage: Conversation + Hand-held Pine Labs A920 POS Machine */
+.voice-billing-stage {
+  margin-top: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+}
+
+.voice-talk-col {
+  width: 25rem;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  text-align: left;
+}
+
+.voice-bubbles-box {
+  display: flex;
+  min-height: 15rem;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.voice-bubble-wrap {
   position: relative;
-  width: 280px;
-  margin: 0 auto;
+  max-width: 82%;
+  padding-bottom: 12px;
+  filter: drop-shadow(0 0 0.5px rgba(11, 27, 63, 0.28)) drop-shadow(0 10px 12px rgba(4, 12, 36, 0.08));
+  animation: screenIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.voice-bubble-wrap.is-right {
+  align-self: flex-end;
+}
+
+.voice-bubble-wrap.is-left {
+  align-self: flex-start;
+}
+
+.voice-bubble-body {
+  border-radius: 20px;
+  padding: 0.625rem 1rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  color: var(--color-ink);
+}
+
+.voice-bubble-wrap.is-right .voice-bubble-body {
+  background-image: linear-gradient(var(--color-brand-50), var(--color-brand-100));
+}
+
+.voice-bubble-wrap.is-left .voice-bubble-body {
+  background-color: var(--color-surface);
+}
+
+.voice-bubble-tail {
+  position: absolute;
+  bottom: 0;
+  width: 16px;
+  height: 14px;
+}
+
+.voice-bubble-wrap.is-right .voice-bubble-tail {
+  right: 40px;
+  color: var(--color-brand-100);
+}
+
+.voice-bubble-wrap.is-left .voice-bubble-tail {
+  left: 40px;
+  color: var(--color-surface);
+  transform: scaleX(-1);
+}
+
+.voice-device-col {
+  position: relative;
+  width: 16rem;
+  max-width: 100%;
+  flex-shrink: 0;
+  padding-top: calc(0.5rem + var(--receipt-exposed));
+  padding-bottom: calc(16rem * 0.66);
+}
+
+.a920-shell {
+  position: relative;
+  aspect-ratio: 630 / 1381;
+  user-select: none;
+}
+
+.a920-hand-layer {
+  position: absolute;
+  transform: scaleX(-1);
+  pointer-events: none;
+}
+
+.a920-hand-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.a920-device-img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  filter: drop-shadow(0 28px 36px rgba(4, 12, 36, 0.28));
+}
+
+.a920-screen-viewport {
+  position: absolute;
+  overflow: hidden;
+  background-color: var(--color-surface);
+  container-type: inline-size;
+}
+
+.a920-screen-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 390px;
+  height: 694px;
+  transform-origin: 0 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  text-align: left;
+  transition: opacity 0.25s var(--ease-symmetric);
+}
+
+/* Thermal Ticket Slot & Receipt Stub */
+.receipt-slot-wrap {
+  position: absolute;
+  bottom: calc(100% - var(--receipt-tuck));
+  left: 50%;
+  width: 11rem;
+  height: calc(var(--receipt-exposed) + var(--receipt-tuck));
+  transform: translateX(-50%);
 }
 
 .receipt-slot-clip {
-  position: relative;
-  height: 235px;
-  overflow: hidden;
-  margin-bottom: -18px;
-  z-index: 2;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
+  clip-path: inset(-100vmax -100vmax 0);
 }
 
-.receipt-stub {
+.receipt-paper-card {
   position: relative;
-  width: 224px;
   background-color: var(--color-receipt-paper);
   background-image: var(--texture-receipt-paper);
   color: var(--color-receipt-print);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   line-height: 1.38;
-  padding: 1.15rem 1rem 1.35rem;
-  box-shadow: 0 10px 28px -8px rgba(11, 27, 63, 0.18);
+  padding: 0.9rem 0.78rem 1.25rem;
+  user-select: none;
+}
+
+.receipt-shadow {
+  filter: drop-shadow(0 0 1px rgba(11, 27, 63, 0.22)) drop-shadow(0 2px 3px rgba(4, 12, 36, 0.12));
+}
+
+.receipt-shadow-lifted {
+  filter: drop-shadow(0 0 1px rgba(11, 27, 63, 0.22)) drop-shadow(0 16px 14px rgba(4, 12, 36, 0.18));
+}
+
+.receipt-edge-top {
+  height: var(--receipt-tear-depth);
+  margin-bottom: -1px;
+  background: var(--color-receipt-paper) var(--texture-receipt-paper);
+  -webkit-mask: var(--mask-tear-up) left top / 2.25rem 100% repeat-x;
+  mask: var(--mask-tear-up) left top / 2.25rem 100% repeat-x;
+}
+
+.receipt-stub-cut {
+  --tear-at: calc(var(--receipt-exposed) - var(--receipt-tear-depth) - 1px);
   -webkit-mask-image: var(--mask-tear-up), linear-gradient(#000 0 0);
-  -webkit-mask-position: 0 0, 0 6px;
-  -webkit-mask-size: 32px 7px, 100% 100%;
+  -webkit-mask-position: 0 var(--tear-at), 0 0;
+  -webkit-mask-size: 2.25rem var(--receipt-tear-depth), 100% var(--tear-at);
   -webkit-mask-repeat: repeat-x, no-repeat;
   mask-image: var(--mask-tear-up), linear-gradient(#000 0 0);
-  mask-position: 0 0, 0 6px;
-  mask-size: 32px 7px, 100% 100%;
+  mask-position: 0 var(--tear-at), 0 0;
+  mask-size: 2.25rem var(--receipt-tear-depth), 100% var(--tear-at);
   mask-repeat: repeat-x, no-repeat;
-  will-change: transform;
 }
 
-.receipt-stub::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 24px;
-  background: var(--gradient-receipt-crease);
-  pointer-events: none;
-}
-
-.receipt-stub.is-printing {
+.receipt-anim-print {
   animation: print var(--duration-print) var(--ease-standard) both;
 }
 
-.receipt-stub.is-reprinting {
+.receipt-anim-reprint {
   animation: reprint var(--duration-print) var(--ease-standard) both;
 }
 
-.receipt-stub.is-retracting {
+.receipt-anim-retract {
   animation: retract var(--duration-retract) var(--ease-symmetric) both;
 }
 
 .receipt-barcode {
   height: 22px;
-  width: 100%;
-  margin-top: 0.5rem;
+  width: 92%;
+  margin: 0.6rem auto 0;
   background-image: var(--gradient-receipt-barcode);
-  opacity: 0.85;
 }
 
-/* Handheld POS Terminal Frame */
-.terminal-frame {
-  position: relative;
-  z-index: 3;
-  width: 280px;
-  border-radius: 30px;
-  padding: 12px 12px 16px;
-  background: linear-gradient(160deg, #ffffff 0%, #eaf0fb 100%);
-  border: 1px solid rgba(11, 27, 63, 0.12);
-  box-shadow: 0 24px 48px -16px rgba(8, 19, 48, 0.25), 0 2px 0 rgba(255, 255, 255, 0.9) inset;
-}
+@media (min-width: 981px) {
+  .voice-billing-stage {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 8rem;
+  }
 
-.terminal-slot-lip {
-  width: 192px;
-  height: 6px;
-  margin: -6px auto 10px;
-  border-radius: 9999px;
-  background: linear-gradient(180deg, #0b1b3f, #273b6b);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
-}
+  .voice-talk-col {
+    justify-content: center;
+    padding-top: 4rem;
+  }
 
-.terminal-screen {
-  border-radius: 20px;
-  background-color: #ffffff;
-  border: 1px solid var(--color-line);
-  padding: 0.85rem;
-  box-shadow: 0 2px 8px rgba(11, 27, 63, 0.04) inset;
+  .voice-device-col {
+    padding-bottom: 0;
+  }
 }
 
 /* 3D Flippable Mandi Cover Card */
@@ -662,6 +790,137 @@ button {
     margin-top: 3.5rem;
     gap: 4rem;
   }
+}
+
+/* India Mandi Map */
+@keyframes mandiCardIn {
+  0% {
+    opacity: 0;
+    transform: translate(var(--card-lean, -50%), 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(var(--card-lean, -50%), 0) scale(1);
+  }
+}
+
+.mandi-map-pin-btn {
+  position: absolute;
+  display: flex;
+  width: 28px;
+  height: 28px;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  touch-action: manipulation;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  padding: 0;
+  border-radius: 9999px;
+}
+
+.mandi-map-pin-btn:focus-visible {
+  outline: 2px solid var(--color-brand-600);
+  outline-offset: 2px;
+}
+
+.mandi-map-pin-pulse {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background-color: var(--color-brand-500);
+  animation: listenRing var(--duration-listen-ring) var(--ease-standard) infinite;
+  pointer-events: none;
+}
+
+.mandi-map-pin-dot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background-color: var(--color-brand-600);
+  box-shadow: 0 0 0 2px var(--color-canvas);
+  transition: transform 0.2s var(--ease-out-expo), background-color 0.2s var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.mandi-map-pin-btn:hover .mandi-map-pin-dot,
+.mandi-map-pin-btn:active .mandi-map-pin-dot {
+  transform: scale(1.25);
+}
+
+.mandi-map-pin-btn.is-active .mandi-map-pin-dot {
+  transform: scale(1.5);
+  background-color: var(--color-brand-700);
+}
+
+.mandi-photo-anchor {
+  position: absolute;
+  z-index: 20;
+  pointer-events: none;
+  transition-property: left, top;
+  transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.mandi-photo-card {
+  position: absolute;
+  left: 0;
+  width: 176px;
+  border-radius: var(--radius-item);
+  background-color: var(--color-navy-950);
+  padding: 6px;
+  box-shadow:
+    0 18px 38px -10px rgba(8, 19, 48, 0.42),
+    0 4px 12px -2px rgba(8, 19, 48, 0.22);
+  animation: mandiCardIn 0.2s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.mandi-photo-card.is-below {
+  top: 20px;
+}
+
+.mandi-photo-card.is-above {
+  bottom: 20px;
+}
+
+.mandi-photo-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-tile);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.mandi-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mandi-photo-caption {
+  margin: 0;
+  padding: 8px 6px 4px;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.mandi-photo-state {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.mandi-stats-bar {
+  display: grid;
+  width: 100%;
+  max-width: 520px;
+  grid-template-columns: repeat(3, 1fr);
+  border-radius: var(--radius-card);
+  background-color: var(--color-bento);
+  overflow: hidden;
 }
 
 .site-footer-glow {
