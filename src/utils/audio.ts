@@ -40,3 +40,10 @@ export function createUdhaarDemoAudioUrl(): string {
   }
   return `data:audio/wav;base64,${btoa(binary)}`;
 }
+
+/** Envelope level (0..1) synchronized with the synthesized udhaar call demo. */
+export function getUdhaarDemoLevel(timeSec: number): number {
+  const phrase = Math.sin(timeSec * 2.2) > -0.25 ? 1 : 0.15;
+  const modulation = 0.55 + 0.3 * Math.sin(timeSec * 5.7) + 0.15 * Math.cos(timeSec * 11.3);
+  return Math.max(0, Math.min(1, phrase * modulation));
+}
