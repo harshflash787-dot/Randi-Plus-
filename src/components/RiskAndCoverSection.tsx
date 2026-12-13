@@ -193,7 +193,7 @@ export function RiskAndCoverSection({ onNavigate }: RiskAndCoverSectionProps) {
   const cardBg = CARD_THEMES.find((t) => t.id === cardColor)?.gradient ?? 'var(--gradient-id-card)';
 
   return (
-    <section id="insurance-risk" style={{ padding: '4.5rem 0' }}>
+    <section id="insurance-risk" style={{ padding: '4.5rem 0', overflowX: 'clip' }}>
       <div className="site-container">
         <h2 className="site-h2">
           Mandi Ka Risk Samajhkar Banaya.
@@ -521,8 +521,8 @@ export function RiskAndCoverSection({ onNavigate }: RiskAndCoverSectionProps) {
             gap: '2.25rem',
           }}
         >
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1.1rem' }}>
-            <div className="pass-card-perspective" style={{ width: 352 }}>
+          <div style={{ width: '100%', maxWidth: 352, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1.1rem' }}>
+            <div className="pass-card-perspective">
               <div
                 ref={tiltRef}
                 role="button"

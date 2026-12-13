@@ -55,7 +55,7 @@ export function UdhaarCallSection() {
   };
 
   return (
-    <section id="udhaar-recovery" style={{ padding: '5rem 0 6.5rem' }}>
+    <section id="udhaar-recovery" style={{ padding: '5rem 0 6.5rem', overflowX: 'clip' }}>
       <div className="site-container">
         <h2 className="site-h2">
           Ab Mandi Ki Saalon Purani Udhaari

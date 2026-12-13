@@ -125,7 +125,7 @@ export function App() {
   ];
 
   return (
-    <div style={{ minHeight: '100svh', backgroundColor: 'var(--color-canvas)' }}>
+    <div style={{ minHeight: '100svh', backgroundColor: 'var(--color-canvas)', overflowX: 'clip' }}>
       {/* Sticky Liquid-Glass Header */}
       <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
         <div

@@ -675,7 +675,7 @@ export function VoiceBillingSimulator() {
   const isCreditMode = bill.settled.startsWith('On credit');
 
   return (
-    <section id="voice-billing" style={{ padding: '4.5rem 0 5.5rem' }}>
+    <section id="voice-billing" style={{ padding: '4.5rem 0 5.5rem', overflowX: 'clip' }}>
       <div className="site-container" ref={containerRef}>
         <h2 className="site-h2">
           Bharat ki mandi, Bharat ka AI.

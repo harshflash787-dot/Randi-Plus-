@@ -143,7 +143,7 @@ export function IndiaMandiMap() {
   const activePos = toPercentPosition(activeMandi.lat, activeMandi.lon);
 
   return (
-    <section id="mandis" style={{ padding: '4.5rem 0' }}>
+    <section id="mandis" style={{ padding: '4.5rem 0', overflowX: 'clip' }}>
       <div
         className="site-container"
         style={{
